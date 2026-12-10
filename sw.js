@@ -1,10 +1,10 @@
 /* Baraka West Mini Hardware website — works on a weak connection and offline.
    Pages and pictures: network first, last copy when offline.
    Product prices and stock: network first, last copy when offline (so the price list still opens). */
-const VERSION = 'baraka-site-v8';
+const VERSION = 'baraka-site-v9';
 const SHELL = ['/', '/site.js', '/extra.js', '/manifest.webmanifest', '/icon-192.png', '/images/shop-front-sm.webp'];
 const DATA = 'baraka-site-data';
-const API = 'https://epvswsismwpkakztoijk.supabase.co/rest/v1/';
+const API = 'https://aubtwybsclkydyqqciln.supabase.co/rest/v1/';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
