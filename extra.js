@@ -209,7 +209,7 @@ addShareButtons();
 
 
 /* ═══ Pay a deposit by M-Pesa (prompt on the customer's phone) ═══ */
-const PAY_API = 'https://baraka-admin-three.vercel.app/api/business?resource=pay';
+const PAY_API = 'https://admin.barakaminihardware.co.ke/api/business?resource=pay';
 let payEnabled = null;
 async function payOn(){
   if (payEnabled !== null) return payEnabled;
