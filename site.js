@@ -239,16 +239,39 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 /* ================= SHOPPING LIST ================= */
 // "10 m velvet", "nails 2kg", "- foam x3" → product + quantity, matched against today's list.
 const LIST_NOISE = /\b(pcs?|pieces?|kgs?|bags?|m|mtrs?|metres?|meters?|rolls?|sheets?|litres?|ltrs?|pairs?|box(es)?|sets?|of|x|na|and)\b/g;
+// Sizes in a line or a product name: "4 inch", 4", "72x48", "3x6", "1L", "12 mm" → ["4 inch", "72x48", ...].
+const SIZE_RE = /(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(inch(?:es)?\b|in\b|"|mm\b|cm\b|ft\b|feet\b|l\b|ltrs?\b|litres?\b|liters?\b)/gi;
+function sizesIn(text){
+  const out = [];
+  String(text).replace(SIZE_RE, (m, a, b, n, u) => {
+    const num = (x) => String(Number(String(x).replace(',', '.')));
+    if (a) out.push(num(a) + 'x' + num(b));
+    else { const unit = /^(in|"|inch)/i.test(u) ? 'inch' : /^(l|ltr|litre|liter)/i.test(u) ? 'l' : /^(ft|feet)/i.test(u) ? 'ft' : u.toLowerCase(); out.push(num(n) + ' ' + unit); }
+    return ' ';
+  });
+  return out;
+}
+const sizeKind = (sz) => sz.includes('x') ? 'x' : sz.split(' ')[1];
 function parseList(text){
   return text.split(/\n|,|;/).map(line => line.replace(/^[\s\-*•\d]+[.)]\s+/, '').trim()).filter(Boolean).slice(0, 40).map(line => {
-    const num = line.match(/(\d+(?:[.,]\d+)?)/);
+    const sizes = sizesIn(line);
+    const rest = line.replace(SIZE_RE, ' ');            // what is left once sizes are taken out
+    const num = rest.match(/(\d+(?:[.,]\d+)?)/);
     const qty = num ? Math.max(0.5, Math.min(10000, Number(num[1].replace(',', '.')))) : 1;
-    const words = line.toLowerCase().replace(/[×*]/g, ' ').replace(/\d+(?:[.,]\d+)?/g, ' ').replace(LIST_NOISE, ' ')
+    const words = rest.toLowerCase().replace(/[×*]/g, ' ').replace(/\d+(?:[.,]\d+)?/g, ' ').replace(LIST_NOISE, ' ')
       .split(/[^a-z0-9]+/).filter(w => w.length >= 3);
     let best = null, bestScore = 0;
     PRODUCTS.forEach(p => {
       const name = p.name.toLowerCase();
-      const score = words.reduce((s, w) => s + (name.includes(w) || (w.endsWith('s') && name.includes(w.slice(0, -1))) ? w.length : 0), 0);
+      let score = words.reduce((s, w) => s + (name.includes(w) || (w.endsWith('s') && name.includes(w.slice(0, -1))) ? w.length : 0), 0);
+      if (!score) return;
+      // The size asked for must fit: same size scores, a different size of the same kind rules it out.
+      const have = sizesIn(p.name + ' ' + (p.size || ''));
+      for (const sz of sizes) {
+        if (have.includes(sz)) score += 10;
+        else if (have.some(h => sizeKind(h) === sizeKind(sz))) score -= 100;
+        else score -= 5;                                  // no size at all: only a strong word match still counts
+      }
       if (score > bestScore) { best = p; bestScore = score; }
     });
     return { line, qty, product: best };
