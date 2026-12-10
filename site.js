@@ -35,6 +35,12 @@ window.SW_DICT = {
   // departments and products
   'Mattresses & Cushions': 'Magodoro na Mito', 'Premium Fabrics': 'Vitambaa', 'Elite Furniture Leather': 'Ngozi ya fanicha',
   'Cabinetry & Joinery Hardware': 'Vifaa vya kabati na useremala', 'Other Products': 'Bidhaa nyingine',
+  'Supplies & Tools': 'Vifaa vya kazi na zana', 'Jump to': 'Nenda kwa', 'More': 'Zaidi',
+  'Foam': 'Foam', 'Pillows & cushions': 'Mito na kushini', 'Covers & filling': 'Vifuniko na pamba',
+  'Velvet, suede & chenille': 'Velvet, suede na chenille', 'Sofa fabrics': 'Vitambaa vya sofa', 'Curtain fabrics': 'Vitambaa vya mapazia', 'Lining & canvas': 'Lining na turubai',
+  'Boards & timber': 'Mbao na mbao bapa', 'Hinges & drawer runners': 'Bawaba na reli za droo', 'Locks & bolts': 'Kufuli na komeo', 'Handles & knobs': 'Vishikio',
+  'Nails, screws & pins': 'Misumari na skrubu', 'Sofa parts': 'Vipuri vya sofa', 'Curtain fittings': 'Vifaa vya mapazia',
+  'Glue & adhesives': 'Gundi', 'Upholstery supplies': 'Vifaa vya ufundi wa sofa', 'Zips & sewing': 'Zipu na ushonaji', 'Paint & wood finish': 'Rangi na varnish', 'Tools': 'Zana',
   'Offcut deals': 'Ofa za vipande', 'Offcuts': 'vipande', 'Popular now': 'Maarufu sasa', 'Offer': 'Ofa', 'Offers': 'Ofa',
   'Review us on Google': 'Tupe nyota Google', 'Also review us on Google': 'Tupe nyota pia Google', 'Mattresses': 'magodoro', 'Fabrics': 'vitambaa', 'Leather': 'ngozi', 'Hardware': 'vifaa',
   'Ask for price': 'Uliza bei', 'Loading products…': 'Inapakia bidhaa…', 'Fetching what is in stock right now.': 'Tunaangalia kilichopo sasa.',
