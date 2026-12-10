@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Baraka West Mini Hardware — Kabarnet, Baringo</title>
+<title>Mattresses, Foam, Upholstery Fabric &amp; Hardware in Kabarnet | Baraka West Mini Hardware</title>
 <meta name="description" content="Mattresses, upholstery fabrics, foam sheets, cushions, sofa accessories and general hardware in Kabarnet, Baringo. Live prices, reserve for pickup, instant upholstery quotes." />
 <meta name="theme-color" content="#3B2A20" />
 <link rel="canonical" href="https://barakaminihardware.co.ke/" />
@@ -29,6 +29,16 @@
   "url": "https://barakaminihardware.co.ke/",
   "telephone": "+254723068125",
   "email": "barakaminihardware@gmail.com",
+  "priceRange": "KSh",
+  "currenciesAccepted": "KES",
+  "paymentAccepted": "Cash, M-Pesa",
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Baringo County" },
+    { "@type": "City", "name": "Kabarnet" },
+    { "@type": "City", "name": "Marigat" },
+    { "@type": "City", "name": "Eldama Ravine" },
+    { "@type": "City", "name": "Iten" }
+  ],
   "address": { "@type": "PostalAddress", "addressLocality": "Kabarnet", "addressRegion": "Baringo County", "addressCountry": "KE" },
   "department": [
     {
@@ -49,6 +59,70 @@
       "openingHours": ["Mo-Fr 07:30-18:00", "Sa 07:30-19:00"]
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do you deliver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Within Kabarnet town we deliver the same or next day; Marigat, Eldama Ravine, Iten and other towns are arranged for bigger orders. See the delivery table above or ask us on WhatsApp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you come to measure my sofa or seats?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — book a measuring visit from the sofa quote above. Measuring inside Kabarnet is free; we then give you a written quotation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I pay a deposit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For reservations you pay when you collect. For sofa and upholstery jobs and big orders we take a deposit, and the balance when the work is ready. Every payment gets a receipt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does re-upholstering take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most sofas take 3–7 days depending on size and fabric. You can follow your job with \"Track order\" using the number we give you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I buy in bulk or on trade prices?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Carpenters and designers get trade prices, and schools, hotels and churches can ask for a bulk quotation — prices drop with quantity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you cut foam to size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, mattress and cushion foam is cut to your measurements or template while you wait."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I reserve and pick up later?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — tap \"Reserve for pickup\" on any item. We keep it at the branch you choose and confirm by phone."
+   }
+  }
+ ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1228,9 +1302,23 @@ function setCat(id, fromUrl){
   setCanonical('/' + CAT_PATHS[id]);
   if (!fromUrl) try { history.replaceState(null, '', '/' + CAT_PATHS[id]); } catch (e) {}
 }
+const CAT_DESCS = {
+  mattress:'Mattresses, foam sheets and cushions in Kabarnet. Foam cut to size while you wait. Live prices, reserve for pickup.',
+  fabric:'Upholstery and sofa fabrics in Kabarnet, sold per metre or by the roll. Live prices and stock at Baraka West.',
+  leather:'Furniture leather and leatherette for sofas and seats in Kabarnet. Live prices at Baraka West Mini Hardware.',
+  hardware:'Furniture and cabinetry hardware in Kabarnet: hinges, handles, nails, screws and more. Live prices.',
+  other:'Upholstery supplies and tools in Kabarnet: webbing, staples, glue, zips and sofa accessories.',
+  offcut:'Offcut deals in Kabarnet: fabric and foam pieces at low prices, while they last.',
+  deals:'This week\'s offers on mattresses, fabrics and hardware at Baraka West Mini Hardware, Kabarnet.'
+};
 function setCanonical(path){
+  const url = 'https://barakaminihardware.co.ke' + path;
   const link = document.querySelector('link[rel=canonical]');
-  if (link) link.href = 'https://barakaminihardware.co.ke' + path;
+  if (link) link.href = url;
+  const og = document.querySelector('meta[property="og:url"]'); if (og) og.content = url;
+  const cat = Object.keys(CAT_PATHS).find(k => '/' + CAT_PATHS[k] === path);
+  const desc = document.querySelector('meta[name=description]');
+  if (desc && cat && CAT_DESCS[cat]) desc.content = CAT_DESCS[cat];
 }
 function setView(v){
   VIEW = v;
