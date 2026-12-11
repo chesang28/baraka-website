@@ -470,6 +470,8 @@
   .work-item img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease;}
   .work-item:hover img{transform:scale(1.04);}
   .work-item figcaption{font-size:12.5px;padding:10px 12px;color:var(--espresso);}
+  .work-video{cursor:default;}
+  .work-video video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#1d1714;}
   .work-note{font-size:14px;color:rgba(59,42,32,.75);margin:18px 0 0;}
   .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
   .review-card{background:var(--alabaster-deep);border:1px solid rgba(34,29,26,.1);border-radius:12px;padding:20px;}
@@ -773,6 +775,10 @@
   <div class="eyebrow"><span class="line"></span><span data-i18n="Our Work">Our Work</span></div>
   <h2 class="section-title" data-i18n="Our shop and our work">Our shop and our work</h2>
   <div class="work-grid" id="workGrid">
+    <figure class="work-item work-video">
+      <video src="/video/shop-tour.mp4" poster="/images/shop-tour-poster.webp" width="560" height="700" controls muted playsinline preload="none" aria-label="A short walk through our shop"></video>
+      <figcaption data-i18n="Take a walk through our shop">Take a walk through our shop</figcaption>
+    </figure>
     <figure class="work-item" onclick="openPhoto('/images/shop-front.webp', this.querySelector('img').alt)">
       <img src="/images/shop-front-sm.webp" width="560" height="747" loading="lazy" alt="Mattresses, foam and fabric rolls outside our shop">
       <figcaption data-i18n="In the shop today">In the shop today</figcaption>
