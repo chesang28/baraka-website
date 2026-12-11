@@ -23,7 +23,7 @@ window.SW_DICT = {
   '1. Item Type': '1. Aina ya kitu', '2. Material Tier': '2. Aina ya kitambaa', "Fabric from our shop (today's price)": 'Kitambaa kutoka dukani (bei ya leo)',
   'Estimated Requirement': 'Kiasi kinachohitajika', 'Item': 'Kitu', 'Material': 'Kitambaa', 'Quantity': 'Idadi', 'Branch': 'Tawi',
   'Book a measuring visit': 'Weka miadi ya kupimwa', 'Ask on WhatsApp': 'Uliza kwa WhatsApp',
-  'Sofas and seats we have made': 'Sofa na viti tulivyotengeneza', 'In the shop today': 'Dukani leo',
+  'Sofas and seats we have made': 'Sofa na viti tulivyotengeneza', 'Our shop and our work': 'Duka letu na kazi yetu', 'In the shop today': 'Dukani leo',
   'work-note': 'Unataka yako itengenezwe upya? Pata makadirio hapo juu, au tutumie picha ya sofa yako kwa WhatsApp.',
   'What customers say': 'Wateja wanasema nini', 'Where is my order?': 'Oda yangu iko wapi?',
   'track-intro': 'Weka namba tuliyokupa (kama R-12, V-3, JOB-8, LB-4 au D-2) na namba yako ya simu.', 'Check': 'Angalia', 'Call': 'Piga simu',
