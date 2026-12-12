@@ -1,0 +1,10 @@
+# Cloudflare Pages: shop sections all load the main page (same as vercel.json rewrites)
+/mattresses      /  200
+/fabrics         /  200
+/leather         /  200
+/hardware        /  200
+/other-products  /  200
+/offcuts         /  200
+/offers          /  200
+/back-to-school  /  200
+/christmas       /  200
