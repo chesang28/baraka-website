@@ -1,0 +1,11 @@
+// Cloudflare Workers config: serves this folder as a static website.
+// Security headers and shop-section links live in _headers and _redirects.
+{
+  "name": "baraka-website",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
